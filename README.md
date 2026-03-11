@@ -1,25 +1,27 @@
-# Spring Boot CRUD Application
+# Spring Boot CRUD JPA Application
 
 This is a simple CRUD application made in Spring Boot.
 
-It uses **Data Access Objects (DAOs)** as interface with database communication, which were used intentionally for learning purpose.
+It uses **Java Persistence API (JPA)** as interface with database communication, which were used intentionally for learning purpose.
 
-Application uses PostgreSQL running on Docker as main Database and H2 Memory Database for tests.
+Application uses PostgreSQL running on Docker as main database and H2 Memory Database for tests.
 
 ## Project Structure
 
-There are 2 *DAOs* implemented each with separate interface - **Author** and **Book**.
+There are 2 **entities** and 2 **repositories** implemented with **CrudRepository** class.
 
-Interfaces are placed in `src/java/com.candyy.postgres/dao` directory, while their implementations live one level deeper in the `impl` directory.
+Entities are placed in `src/java/com.candyy.postgres/entities` directory, while repositories live under `repositories` directory.
 
 ## Tests
 
-Both **Author** and **Book** *DAOs* have comprehensive unit and integration tests for *CRUD* operations.
+Both **Author** and **Book** *repositories* have comprehensive integration tests for *CRUD* operations.
 
-Tests are placed in `src/test/java/com.candyy.postgres/dao.impl` directory.
+Tests are placed in `src/test/java/com.candyy.postgres/repositories` directory.
 
-There are a total of 10 unit tests, 5 for each *DAO*, and 8 integrations tests, 4 for each *DAO*.
+There are a total of 11 unit tests, 6 for _AuthorRepository_ and 5 for _BookRepository_.
+
+_AuthorRepository_ has 1 additional test which uses custom query implemented by Spring Data JPA query derivation.
 
 ## Dependencies
 
-Project uses JDBC API, PostgreSQL and Lombok.
+Project uses Spring Data JPA, PostgreSQL and Lombok.

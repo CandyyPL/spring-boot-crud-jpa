@@ -1,7 +1,7 @@
 package com.candyy.postgres;
 
-import com.candyy.postgres.domain.Author;
-import com.candyy.postgres.domain.Book;
+import com.candyy.postgres.entities.Author;
+import com.candyy.postgres.entities.Book;
 
 public final class TestDataUtil {
 
@@ -16,17 +16,16 @@ public final class TestDataUtil {
 
     public static Author createTestAuthor() {
         return Author.builder()
-                .id(authorId)
                 .name(authorName)
                 .age(authorAge)
                 .build();
     }
 
-    public static Book createTestBook(final Integer authorId) {
+    public static Book createTestBook(final Author author) {
         return Book.builder()
                 .isbn(bookIsbn)
                 .title(bookTitle)
-                .authorId(authorId)
+                .author(author)
                 .build();
     }
 }
